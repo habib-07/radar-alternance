@@ -1,0 +1,36 @@
+name: Collecte hebdomadaire des offres d'alternance
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # tous les lundis a 06:00 UTC
+  workflow_dispatch: {}
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dependances
+        run: pip install -r requirements.txt
+
+      - name: Lancer la collecte
+        env:
+          LBA_API_KEY: ${{ secrets.LBA_API_KEY }}
+          FT_CLIENT_ID: ${{ secrets.FT_CLIENT_ID }}
+          FT_CLIENT_SECRET: ${{ secrets.FT_CLIENT_SECRET }}
+        run: python -m scripts.run_collect
+
+      - name: Committer les nouvelles donnees (si changement)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/processed/
+          git diff --staged --quiet || git commit -m "chore: mise a jour hebdomadaire des offres d'alternance"
+          git push

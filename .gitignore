@@ -1,0 +1,28 @@
+# Environnement / secrets
+.env
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Donnees brutes et collectes reelles (volumineuses / personnelles) -
+# seul le jeu de demo est commite.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/sample_offres.csv
+
+# Config locale de l'outil Claude Code
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
