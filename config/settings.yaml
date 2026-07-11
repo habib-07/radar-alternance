@@ -1,0 +1,37 @@
+# Paramètres de collecte du Radar de l'alternance
+# ------------------------------------------------
+# Codes ROME ciblés : ici quelques métiers représentatifs des branches
+# couvertes par Opco EP (artisanat, services de proximité). À adapter.
+codes_rome:
+  - D1202  # Coiffure
+  - D1505  # Personnel de caisse
+  - D1101  # Boucherie
+  - D1102  # Boulangerie - viennoiserie
+  - G1602  # Personnel de cuisine
+  - M1607  # Secrétariat
+
+# Périmètre géographique (codes département INSEE).
+# Laisser vide pour couvrir toute la France.
+departements:
+  - "75"
+  - "92"
+  - "93"
+  - "94"
+
+# Rayon de recherche en km autour d'une commune (API Alternance).
+rayon_km: 30
+
+# France Travail : filtre alternance.
+# ATTENTION : confirmer les codes via le référentiel de l'API
+#   GET /partenaire/offresdemploi/v2/referentiel/naturesContrats
+# avant de figer ces valeurs (elles peuvent évoluer).
+france_travail:
+  # Exemple de codes "nature de contrat" pour l'alternance :
+  #   E2 = contrat d'apprentissage, FS = contrat de professionnalisation
+  natures_contrat:
+    - "E2"
+    - "FS"
+  taille_page: 150   # max autorisé par l'API (paramètre range)
+
+# Nombre de jours sans revoir une offre avant de la marquer inactive.
+jours_avant_inactif: 3

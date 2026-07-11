@@ -1,28 +1,27 @@
-# Environnement / secrets
+# Secrets & config locale
 .env
-.venv/
-venv/
+*.env.local
+
+# Données brutes (ne jamais versionner)
+data/raw/
+data/*.parquet
+data/*.csv
 
 # Python
 __pycache__/
 *.pyc
-.pytest_cache/
-*.egg-info/
+.venv/
+venv/
 
-# Jupyter
-.ipynb_checkpoints/
+# R
+.Rhistory
+.RData
+.Rproj.user/
 
-# Donnees brutes et collectes reelles (volumineuses / personnelles) -
-# seul le jeu de demo est commite.
-data/raw/*
-!data/raw/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
-!data/processed/sample_offres.csv
-
-# Config locale de l'outil Claude Code
-.claude/
-
-# OS
+# OS / IDE
 .DS_Store
-Thumbs.db
+.idea/
+.vscode/
+
+data/
+*.zip
